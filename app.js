@@ -143,8 +143,13 @@
   seek.addEventListener('input', () => { seeking = true; $('cur').textContent = fmt(+seek.value); });
   seek.addEventListener('change', () => { audio.currentTime = +seek.value; seeking = false; });
 
-  audio.addEventListener('play', () => { $('icPlay').hidden = true; $('icPause').hidden = false; $('play').setAttribute('aria-label', '일시정지'); });
-  audio.addEventListener('pause', () => { $('icPlay').hidden = false; $('icPause').hidden = true; $('play').setAttribute('aria-label', '재생'); });
+  // 재생/일시정지 아이콘 전환 (SVG 는 .hidden 속성이 안 먹으므로 버튼 클래스로 제어)
+  const paintPlay = () => {
+    const playing = !audio.paused;
+    $('play').classList.toggle('playing', playing);
+    $('play').setAttribute('aria-label', playing ? '일시정지' : '재생');
+  };
+  ['play', 'playing', 'pause', 'ended', 'emptied'].forEach(ev => audio.addEventListener(ev, paintPlay));
   audio.addEventListener('loadedmetadata', () => { seek.max = Math.floor(audio.duration) || 0; $('dur').textContent = fmt(audio.duration); });
   let lastSave = 0;
   audio.addEventListener('timeupdate', () => {

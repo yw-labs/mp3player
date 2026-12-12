@@ -1,5 +1,5 @@
 // 서비스워커: 앱 화면은 오프라인 캐시, mp3 는 한 번 들으면 폰에 저장되어 이후 인터넷 없이 재생
-const VERSION = '0483cabc';
+const VERSION = 'db50538c';
 const SHELL = `shell-${VERSION}`;
 const AUDIO = 'audio-v1';
 const SHELL_FILES = [
